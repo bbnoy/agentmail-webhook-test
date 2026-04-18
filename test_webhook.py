@@ -1,12 +1,11 @@
 import threading
-import ngrok
 from flask import Flask, request, Response
 from agentmail import AgentMail
 
 app = Flask(__name__)
 client = AgentMail(api_key="am_us_e96a06e5cccb1a32d2e40b621aed234c62488b85e87a95d61e0dc4c7ff8d5c50")
 
-print("Using existing inbox: test-agent@agentmail.to")
+print("Using existing inbox: binoy@agentmail.to")
 print("Webhook already registered")
 
 @app.route("/webhooks", methods=["POST"])
@@ -36,6 +35,4 @@ def handle_message(inbox_id, msg):
     print("Reply sent")
 
 if __name__ == "__main__":
-    listener = ngrok.forward(5000, authtoken_from_env=True, domain="clubbed-elixir-caddie.ngrok-free.dev")
-    print(f"ngrok tunnel: {listener.url()}")
     app.run(port=5000)
